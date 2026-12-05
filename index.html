@@ -9,7 +9,7 @@
 <meta property="og:description" content="Entre mer et montagne : 150 m², 5 chambres, piscine au sel chauffée, pour 10 voyageurs.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://a0.muscache.com/im/pictures/miso/Hosting-823777130609965496/original/04832260-6cec-4d9e-a20d-2178a5f32070.jpeg?im_w=1200">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#f8f6ef">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://fonts.bunny.net/css?family=newsreader:300,400,400i|figtree:400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -37,7 +37,7 @@
 </head>
 <body>
 
-<a class="skip" href="#villa">Aller au contenu</a>
+<a class="skip" href="#top">Aller au contenu</a>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -53,82 +53,80 @@
     </nav>
     <div class="nav__end">
       <a class="btn btn--outline btn--sm" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Réserver</a>
-      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
         <span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
 <!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero__sky" aria-hidden="true">
-    <i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i><i class="blob blob--4"></i><i class="blob blob--5"></i>
-    <div class="hero__grain"></div>
-  </div>
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner">
-    <p class="eyebrow eyebrow--light">Ghisonaccia · Corse</p>
-    <h1 class="hero__title">Entre mer<br>et montagne</h1>
-    <p class="hero__lead">Une villa de 150&nbsp;m² avec piscine au sel chauffée, pour dix voyageurs, dans un quartier calme de la côte orientale.</p>
-    <div class="hero__cta">
-      <a class="btn btn--cream" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Vérifier les disponibilités</a>
-      <a class="btn btn--ghost" href="#villa">Découvrir la villa</a>
-    </div>
+    <p class="eyebrow hero__location">Ghisonaccia · Corse</p>
+    <h1 class="hero__title" id="hero-title">Villa <em>Cottajolo</em></h1>
+    <p class="hero__lead">Une maison de vacances de plain-pied pour réunir famille et amis, entre les plages de la côte orientale et les montagnes corses.</p>
+    <a class="btn btn--green hero__booking" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Voir les disponibilités sur Airbnb <span aria-hidden="true">↗</span></a>
   </div>
-</section>
-
-<!-- ============ HERO PHOTO ============ -->
-<section class="peek">
-  <figure class="peek__frame reveal">
-    <img data-p="m/04832260-6cec-4d9e-a20d-2178a5f32070" data-sizes="(min-width: 1320px) 1272px, 96vw" data-eager alt="La piscine et la terrasse de la Villa Cottajolo, sous les palmiers">
+  <figure class="hero__photo">
+    <img src="photos/c01bf7d8-cbaf-45af-a79c-40a56ea9e478-960.jpg"
+         srcset="photos/c01bf7d8-cbaf-45af-a79c-40a56ea9e478-480.jpg 480w, photos/c01bf7d8-cbaf-45af-a79c-40a56ea9e478-960.jpg 960w, photos/c01bf7d8-cbaf-45af-a79c-40a56ea9e478-1440.jpg 1440w"
+         sizes="(min-width: 1336px) 735px, (min-width: 901px) 55vw, (min-width: 534px) 94vw, calc(100vw - 32px)"
+         width="960" height="720" fetchpriority="high" alt="La terrasse et la piscine de la Villa Cottajolo, bordées de palmiers">
+    <a class="btn btn--cream hero__gallery" href="#galerie">Voir les photos <span aria-hidden="true">↘</span></a>
   </figure>
 </section>
 
-<!-- ============ STATEMENT + FACTS ============ -->
-<section class="statement">
-  <h2 class="statement__text reveal">150&nbsp;m² habitables. 15&nbsp;ares de terrain.<br>10&nbsp;mètres de piscine.</h2>
-  <dl class="facts reveal">
-    <div><dt>Voyageurs</dt><dd>10</dd></div>
-    <div><dt>Chambres</dt><dd>5</dd></div>
-    <div><dt>Lits</dt><dd>6</dd></div>
-    <div><dt>Salles de bain</dt><dd>2</dd></div>
-    <div><dt>Plages</dt><dd>7&nbsp;<small>min</small></dd></div>
-    <div><dt>Commerces</dt><dd>2&nbsp;<small>min</small></dd></div>
-  </dl>
+<!-- ============ LE SÉJOUR EN BREF ============ -->
+<section class="stay" aria-label="Le séjour en bref">
+  <ul class="facts" role="list">
+    <li><strong>10 voyageurs</strong><span>Villa entière</span></li>
+    <li><strong>5 chambres</strong><span>6 lits · 2 salles de bain</span></li>
+    <li><strong>Piscine chauffée</strong><span>Au sel · ouverte en saison</span></li>
+    <li><strong>Plages à 7&nbsp;min</strong><span>En voiture</span></li>
+  </ul>
 </section>
 
 <!-- ============ LA VILLA ============ -->
 <section class="section" id="villa">
-  <div class="section__head reveal">
+  <div class="section__head">
     <h2 class="h-sec">La villa, pièce par pièce</h2>
     <a class="btn btn--outline btn--sm" href="#galerie">Voir la galerie</a>
   </div>
 
   <div class="story">
-    <article class="story__main reveal">
-      <a class="story__media" href="#galerie" data-open="h/f232b05a-f323-477a-8724-414aaa3641ce">
-        <img data-p="h/f232b05a-f323-477a-8724-414aaa3641ce" data-sizes="(min-width: 900px) 62vw, 96vw" alt="La cuisine d'été sous la pergola, ouverte sur la piscine">
+    <article class="story__main">
+      <a class="story__media" href="photos/f232b05a-f323-477a-8724-414aaa3641ce-1440.jpg" data-open="h/f232b05a-f323-477a-8724-414aaa3641ce">
+        <img src="photos/f232b05a-f323-477a-8724-414aaa3641ce-480.jpg"
+             srcset="photos/f232b05a-f323-477a-8724-414aaa3641ce-480.jpg 480w, photos/f232b05a-f323-477a-8724-414aaa3641ce-960.jpg 960w, photos/f232b05a-f323-477a-8724-414aaa3641ce-1440.jpg 1440w"
+             sizes="(min-width: 900px) 62vw, 96vw" loading="lazy" decoding="async" alt="La cuisine d'été sous la pergola, ouverte sur la piscine">
       </a>
       <h3 class="story__title">Une maison de plain-pied, ouverte sur la terrasse et la piscine</h3>
-      <p class="story__text">La Villa Cottajolo réunit sous un même toit cinq chambres, deux salles de bain, un grand séjour et une cuisine entièrement équipée. Dehors, la vie s'organise autour du bassin : terrasse abritée par un store électrique de six mètres, chaises longues, cuisine d'été et bar. Le tout dans un quartier résidentiel très calme, climatisé dans toute la villa.</p>
-      <p class="story__meta"><span>Logement entier</span><a class="link" href="#equipements">Tous les équipements <span aria-hidden="true">›</span></a></p>
+      <p class="story__text">La maison de 150&nbsp;m² est entièrement climatisée. Elle comprend cinq chambres, deux salles de bain, un grand séjour et une cuisine équipée. Sur le terrain de 1&nbsp;500&nbsp;m², dans un quartier résidentiel calme, la terrasse abritée, les chaises longues, la cuisine d’été et le bar entourent la piscine.</p>
+      <p class="story__meta"><a class="link" href="#equipements">Tous les équipements <span aria-hidden="true">›</span></a></p>
     </article>
 
     <div class="story__side">
-      <article class="mini reveal">
-        <a class="mini__media" href="#galerie" data-open="h/bfc7a475-6e9b-40bb-8918-ca809fdc1152"><img data-p="h/bfc7a475-6e9b-40bb-8918-ca809fdc1152" data-sizes="(min-width: 900px) 30vw, 96vw" alt="Le salon de la villa"></a>
+      <article class="mini">
+        <a class="mini__media" href="photos/bfc7a475-6e9b-40bb-8918-ca809fdc1152-1440.jpg" data-open="h/bfc7a475-6e9b-40bb-8918-ca809fdc1152"><img src="photos/bfc7a475-6e9b-40bb-8918-ca809fdc1152-480.jpg"
+             srcset="photos/bfc7a475-6e9b-40bb-8918-ca809fdc1152-480.jpg 480w, photos/bfc7a475-6e9b-40bb-8918-ca809fdc1152-960.jpg 960w, photos/bfc7a475-6e9b-40bb-8918-ca809fdc1152-1440.jpg 1440w"
+             sizes="(min-width: 900px) 30vw, 96vw" loading="lazy" decoding="async" alt="Le salon de la villa"></a>
         <h3 class="mini__title">Le séjour</h3>
         <p class="mini__meta">Canapés, smart TV et wifi</p>
       </article>
-      <article class="mini reveal">
-        <a class="mini__media" href="#galerie" data-open="m/b80c9e5c-97dc-414c-95b0-6e108d69ad83"><img data-p="m/b80c9e5c-97dc-414c-95b0-6e108d69ad83" data-sizes="(min-width: 900px) 30vw, 96vw" alt="La cuisine ouverte et la grande table à manger"></a>
+      <article class="mini">
+        <a class="mini__media" href="photos/b80c9e5c-97dc-414c-95b0-6e108d69ad83-1440.jpg" data-open="m/b80c9e5c-97dc-414c-95b0-6e108d69ad83"><img src="photos/b80c9e5c-97dc-414c-95b0-6e108d69ad83-480.jpg"
+             srcset="photos/b80c9e5c-97dc-414c-95b0-6e108d69ad83-480.jpg 480w, photos/b80c9e5c-97dc-414c-95b0-6e108d69ad83-960.jpg 960w, photos/b80c9e5c-97dc-414c-95b0-6e108d69ad83-1440.jpg 1440w"
+             sizes="(min-width: 900px) 30vw, 96vw" loading="lazy" decoding="async" alt="La cuisine ouverte et la grande table à manger"></a>
         <h3 class="mini__title">La cuisine</h3>
         <p class="mini__meta">Four double SMEG, expresso, lave-vaisselle</p>
       </article>
-      <article class="mini reveal">
-        <a class="mini__media" href="#galerie" data-open="m/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030"><img data-p="m/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030" data-sizes="(min-width: 900px) 30vw, 96vw" alt="Le salon de jardin sur la terrasse, au bord de la piscine"></a>
+      <article class="mini">
+        <a class="mini__media" href="photos/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030-1440.jpg" data-open="m/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030"><img src="photos/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030-480.jpg"
+             srcset="photos/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030-480.jpg 480w, photos/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030-960.jpg 960w, photos/f7fd690b-ebd8-4f9b-94de-bc2d4a17d030-1440.jpg 1440w"
+             sizes="(min-width: 900px) 30vw, 96vw" loading="lazy" decoding="async" alt="Le salon de jardin sur la terrasse, au bord de la piscine"></a>
         <h3 class="mini__title">La terrasse</h3>
         <p class="mini__meta">Salon de jardin, chaises longues, store de 6&nbsp;m</p>
       </article>
@@ -138,66 +136,57 @@
 
 <!-- ============ EQUIPEMENTS ============ -->
 <section class="section" id="equipements">
-  <h2 class="h-center reveal">Pensée pour les grandes tablées.<br>Faite pour les longues journées d'été.</h2>
+  <h2 class="h-center">Les équipements de la villa</h2>
 
   <div class="cards">
-    <article class="card reveal">
-      <p class="card__label">Extérieur</p>
+    <article class="card">
       <h3 class="card__title">Piscine au sel chauffée</h3>
-      <div class="card__art art--aqua"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3M8 50c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"/><path d="M22 34V16a5 5 0 0 1 10 0M38 34V16a5 5 0 0 1 10 0M22 24h16M22 30h16"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3M8 50c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"/><path d="M22 34V16a5 5 0 0 1 10 0M38 34V16a5 5 0 0 1 10 0M22 24h16M22 30h16"/></svg></div>
       <p class="card__text">Un bassin de dix mètres, 1,40&nbsp;m de profondeur, entretenu par un robot. Chaises longues tout autour.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Extérieur</p>
+    <article class="card">
       <h3 class="card__title">Cuisine d'été et bar</h3>
-      <div class="card__art art--peach"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h36L36 32v16M28 48h16M36 32L22 14"/><path d="M40 22l10-10"/><circle cx="42" cy="20" r="3"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h36L36 32v16M28 48h16M36 32L22 14"/><path d="M40 22l10-10"/><circle cx="42" cy="20" r="3"/></svg></div>
       <p class="card__text">Sous la pergola : plan de travail, évier, deux barbecues et de quoi dîner dehors à dix.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Loisirs</p>
+    <article class="card">
       <h3 class="card__title">Pétanque et ping-pong</h3>
-      <div class="card__art art--sand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="38" r="12"/><circle cx="46" cy="42" r="8"/><circle cx="44" cy="18" r="4"/><path d="M16 34c4-4 12-4 16 0M40 40c3-2 9-2 12 0"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="38" r="12"/><circle cx="46" cy="42" r="8"/><circle cx="44" cy="18" r="4"/><path d="M16 34c4-4 12-4 16 0M40 40c3-2 9-2 12 0"/></svg></div>
       <p class="card__text">Un terrain de pétanque et une table de ping-pong sur la propriété, pour les fins d'après-midi.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Loisirs</p>
+    <article class="card">
       <h3 class="card__title">Vélos à disposition</h3>
-      <div class="card__art art--sage"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="40" r="10"/><circle cx="48" cy="40" r="10"/><path d="M16 40l10-18h16l6 18M26 22l8 18h14M22 22h8M40 16h6l-4 6"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="40" r="10"/><circle cx="48" cy="40" r="10"/><path d="M16 40l10-18h16l6 18M26 22l8 18h14M22 22h8M40 16h6l-4 6"/></svg></div>
       <p class="card__text">Pour rejoindre le village ou longer la plaine orientale. Vélos pour enfants également.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Confort</p>
+    <article class="card">
       <h3 class="card__title">Climatisation partout</h3>
-      <div class="card__art art--sky"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v48M11 20l42 24M53 20L11 44"/><path d="M26 12l6 6 6-6M26 52l6-6 6 6M12 28l8-2-2-8M52 36l-8 2 2 8M52 28l-8-2 2-8M12 36l8 2-2 8"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v48M11 20l42 24M53 20L11 44"/><path d="M26 12l6 6 6-6M26 52l6-6 6 6M12 28l8-2-2-8M52 36l-8 2 2 8M52 28l-8-2 2-8M12 36l8 2-2 8"/></svg></div>
       <p class="card__text">Toute la villa est climatisée. Stores ou rideaux occultants dans les chambres.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Confort</p>
+    <article class="card">
       <h3 class="card__title">Wifi et smart TV</h3>
-      <div class="card__art art--lilac"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26c14-13 34-13 48 0M16 34c10-9 22-9 32 0M24 42c5-4 11-4 16 0"/><circle cx="32" cy="50" r="2.5"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26c14-13 34-13 48 0M16 34c10-9 22-9 32 0M24 42c5-4 11-4 16 0"/><circle cx="32" cy="50" r="2.5"/></svg></div>
       <p class="card__text">Connexion dans toute la maison et télévision connectée dans le séjour.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Intérieur</p>
+    <article class="card">
       <h3 class="card__title">Cuisine équipée</h3>
-      <div class="card__art art--peach"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="12" width="40" height="42" rx="4"/><path d="M12 26h40M22 19h.01M30 19h.01"/><rect x="20" y="33" width="24" height="14" rx="2"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="12" width="40" height="42" rx="4"/><path d="M12 26h40M22 19h.01M30 19h.01"/><rect x="20" y="33" width="24" height="14" rx="2"/></svg></div>
       <p class="card__text">Four double SMEG, plaques, lave-vaisselle, machine à expresso, congélateur et tout le nécessaire pour cuisiner.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Intérieur</p>
+    <article class="card">
       <h3 class="card__title">Buanderie</h3>
-      <div class="card__art art--aqua"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="4"/><circle cx="32" cy="36" r="11"/><path d="M24 36c3-3 5 3 8 0s5 3 8 0M20 16h.01M28 16h8"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="4"/><circle cx="32" cy="36" r="11"/><path d="M24 36c3-3 5 3 8 0s5 3 8 0M20 16h.01M28 16h8"/></svg></div>
       <p class="card__text">Lave-linge, sèche-linge et étendoir : pratique pour les séjours d'une semaine ou plus.</p>
     </article>
-    <article class="card reveal">
-      <p class="card__label">Jardin</p>
+    <article class="card">
       <h3 class="card__title">Arbres fruitiers</h3>
-      <div class="card__art art--sage"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="38" r="16"/><path d="M30 22c0-6 4-10 10-12M30 22c6-6 16-4 18 2-6 4-14 4-18-2z"/></svg></div>
+      <div class="card__art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="38" r="16"/><path d="M30 22c0-6 4-10 10-12M30 22c6-6 16-4 18 2-6 4-14 4-18-2z"/></svg></div>
       <p class="card__text">Des arbres fruitiers entourent la propriété, dont des agrumes et un olivier. Douche et WC extérieurs près de la piscine.</p>
     </article>
   </div>
 
-  <ul class="chips reveal" aria-label="Autres équipements">
+  <ul class="chips" aria-label="Autres équipements">
     <li>Animaux acceptés</li>
     <li>Stationnement gratuit sur place</li>
     <li>Linge de lit fourni</li>
@@ -213,9 +202,9 @@
 
 <!-- ============ CHAMBRES ============ -->
 <section class="section" id="chambres">
-  <div class="section__head reveal">
+  <div class="section__head">
     <h2 class="h-sec">Cinq chambres, dix couchages</h2>
-    <div class="rail__nav">
+    <div class="rail__nav" hidden>
       <button class="iconbtn" id="railPrev" aria-label="Chambres précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="iconbtn" id="railNext" aria-label="Chambres suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
@@ -223,27 +212,39 @@
 
   <div class="rail" id="rail" tabindex="0" aria-label="Les chambres de la villa">
     <article class="room">
-      <a class="room__media" href="#galerie" data-open="h/8659cd94-da1a-43be-819d-738e67c2370f"><img data-p="h/8659cd94-da1a-43be-819d-738e67c2370f" data-sizes="320px" alt="Chambre 1"></a>
+      <a class="room__media" href="photos/8659cd94-da1a-43be-819d-738e67c2370f-1440.jpg" data-open="h/8659cd94-da1a-43be-819d-738e67c2370f"><img src="photos/8659cd94-da1a-43be-819d-738e67c2370f-480.jpg"
+             srcset="photos/8659cd94-da1a-43be-819d-738e67c2370f-480.jpg 480w, photos/8659cd94-da1a-43be-819d-738e67c2370f-960.jpg 960w, photos/8659cd94-da1a-43be-819d-738e67c2370f-1440.jpg 1440w"
+             sizes="(min-width: 1305px) 300px, (min-width: 1044px) 23vw, 240px" loading="lazy" decoding="async" alt="Chambre 1"></a>
       <p class="card__label">Chambre 1</p><h3 class="room__title">Un lit double</h3>
     </article>
     <article class="room">
-      <a class="room__media" href="#galerie" data-open="h/837e4982-2617-4ed5-9e3e-04c33f08093b"><img data-p="h/837e4982-2617-4ed5-9e3e-04c33f08093b" data-sizes="320px" alt="Chambre 2"></a>
+      <a class="room__media" href="photos/837e4982-2617-4ed5-9e3e-04c33f08093b-1440.jpg" data-open="h/837e4982-2617-4ed5-9e3e-04c33f08093b"><img src="photos/837e4982-2617-4ed5-9e3e-04c33f08093b-480.jpg"
+             srcset="photos/837e4982-2617-4ed5-9e3e-04c33f08093b-480.jpg 480w, photos/837e4982-2617-4ed5-9e3e-04c33f08093b-960.jpg 960w, photos/837e4982-2617-4ed5-9e3e-04c33f08093b-1440.jpg 1440w"
+             sizes="(min-width: 1305px) 300px, (min-width: 1044px) 23vw, 240px" loading="lazy" decoding="async" alt="Chambre 2"></a>
       <p class="card__label">Chambre 2</p><h3 class="room__title">Un lit double</h3>
     </article>
     <article class="room">
-      <a class="room__media" href="#galerie" data-open="h/66c449e4-942b-4817-aeb7-7a8c63c394c5"><img data-p="h/66c449e4-942b-4817-aeb7-7a8c63c394c5" data-sizes="320px" alt="Chambre 3"></a>
+      <a class="room__media" href="photos/66c449e4-942b-4817-aeb7-7a8c63c394c5-1440.jpg" data-open="h/66c449e4-942b-4817-aeb7-7a8c63c394c5"><img src="photos/66c449e4-942b-4817-aeb7-7a8c63c394c5-480.jpg"
+             srcset="photos/66c449e4-942b-4817-aeb7-7a8c63c394c5-480.jpg 480w, photos/66c449e4-942b-4817-aeb7-7a8c63c394c5-960.jpg 960w, photos/66c449e4-942b-4817-aeb7-7a8c63c394c5-1440.jpg 1440w"
+             sizes="(min-width: 1305px) 300px, (min-width: 1044px) 23vw, 240px" loading="lazy" decoding="async" alt="Chambre 3"></a>
       <p class="card__label">Chambre 3</p><h3 class="room__title">Un lit king size</h3>
     </article>
     <article class="room">
-      <a class="room__media" href="#galerie" data-open="h/da441b10-187a-47d1-8f47-bf97c155b19b"><img data-p="h/da441b10-187a-47d1-8f47-bf97c155b19b" data-sizes="320px" alt="Chambre 4"></a>
+      <a class="room__media" href="photos/da441b10-187a-47d1-8f47-bf97c155b19b-1440.jpg" data-open="h/da441b10-187a-47d1-8f47-bf97c155b19b"><img src="photos/da441b10-187a-47d1-8f47-bf97c155b19b-480.jpg"
+             srcset="photos/da441b10-187a-47d1-8f47-bf97c155b19b-480.jpg 480w, photos/da441b10-187a-47d1-8f47-bf97c155b19b-960.jpg 960w, photos/da441b10-187a-47d1-8f47-bf97c155b19b-1440.jpg 1440w"
+             sizes="(min-width: 1305px) 300px, (min-width: 1044px) 23vw, 240px" loading="lazy" decoding="async" alt="Chambre 4"></a>
       <p class="card__label">Chambre 4</p><h3 class="room__title">Un lit double</h3>
     </article>
     <article class="room">
-      <a class="room__media" href="#galerie" data-open="h/70355a56-78bf-44b8-b8af-43cf64c97d76"><img data-p="h/70355a56-78bf-44b8-b8af-43cf64c97d76" data-sizes="320px" alt="Chambre 5, lits superposés"></a>
+      <a class="room__media" href="photos/70355a56-78bf-44b8-b8af-43cf64c97d76-1440.jpg" data-open="h/70355a56-78bf-44b8-b8af-43cf64c97d76"><img src="photos/70355a56-78bf-44b8-b8af-43cf64c97d76-480.jpg"
+             srcset="photos/70355a56-78bf-44b8-b8af-43cf64c97d76-480.jpg 480w, photos/70355a56-78bf-44b8-b8af-43cf64c97d76-960.jpg 960w, photos/70355a56-78bf-44b8-b8af-43cf64c97d76-1440.jpg 1440w"
+             sizes="(min-width: 1305px) 300px, (min-width: 1044px) 23vw, 240px" loading="lazy" decoding="async" alt="Chambre 5, lits superposés"></a>
       <p class="card__label">Chambre 5</p><h3 class="room__title">Lits superposés</h3>
     </article>
     <article class="room">
-      <a class="room__media" href="#galerie" data-open="m/2f62a7f3-8585-4582-bf1f-f43862c46d92"><img data-p="m/2f62a7f3-8585-4582-bf1f-f43862c46d92" data-sizes="320px" alt="Salle de bain"></a>
+      <a class="room__media" href="photos/2f62a7f3-8585-4582-bf1f-f43862c46d92-1440.jpg" data-open="m/2f62a7f3-8585-4582-bf1f-f43862c46d92"><img src="photos/2f62a7f3-8585-4582-bf1f-f43862c46d92-480.jpg"
+             srcset="photos/2f62a7f3-8585-4582-bf1f-f43862c46d92-480.jpg 480w, photos/2f62a7f3-8585-4582-bf1f-f43862c46d92-960.jpg 960w, photos/2f62a7f3-8585-4582-bf1f-f43862c46d92-1440.jpg 1440w"
+             sizes="(min-width: 1305px) 300px, (min-width: 1044px) 23vw, 240px" loading="lazy" decoding="async" alt="Salle de bain"></a>
       <p class="card__label">Salles de bain</p><h3 class="room__title">Deux salles de bain</h3>
     </article>
   </div>
@@ -251,9 +252,9 @@
 
 <!-- ============ GALERIE ============ -->
 <section class="section" id="galerie">
-  <div class="section__head reveal">
+  <div class="section__head">
     <h2 class="h-sec">Galerie</h2>
-    <div class="filters" role="group" aria-label="Filtrer les photos">
+    <div class="filters" role="group" aria-label="Filtrer les photos" hidden>
       <button class="pill is-on" data-filter="all" aria-pressed="true">Tout</button>
       <button class="pill" data-filter="ext" aria-pressed="false">Extérieur</button>
       <button class="pill" data-filter="int" aria-pressed="false">Intérieur</button>
@@ -262,13 +263,14 @@
     </div>
   </div>
   <div class="gallery" id="gallery"></div>
-  <p class="gallery__more reveal"><button class="btn btn--outline" id="galleryMore" type="button" hidden>Afficher toutes les photos</button><a class="link" href="https://www.instagram.com/villa_cottajolo/" target="_blank" rel="noopener">Plus de photos sur Instagram <span aria-hidden="true">›</span></a></p>
+  <noscript><p class="note">Retrouvez la galerie sur <a href="https://www.airbnb.fr/rooms/823777130609965496">Airbnb</a>.</p></noscript>
+  <p class="gallery__more"><button class="btn btn--outline" id="galleryMore" type="button" hidden>Afficher toutes les photos</button><a class="link" href="https://www.instagram.com/villa_cottajolo/" target="_blank" rel="noopener">Plus de photos sur Instagram <span aria-hidden="true">›</span></a></p>
 </section>
 
 <!-- ============ SITUATION ============ -->
 <section class="section" id="situation">
   <div class="place">
-    <div class="place__text reveal">
+    <div class="place__text">
       <p class="eyebrow">Situation</p>
       <h2 class="h-sec">Au pied des montagnes, à sept minutes de la mer</h2>
       <p class="lead">Ghisonaccia se trouve sur la côte orientale de la Corse, entre les longues plages de sable de la plaine et les premiers reliefs. La villa est dans un quartier résidentiel calme, à deux minutes en voiture de toutes les commodités.</p>
@@ -282,16 +284,20 @@
       <p class="note">Temps de trajet en voiture. L'adresse exacte est communiquée après la réservation.</p>
       <a class="btn btn--outline" href="https://www.openstreetmap.org/search?query=Ghisonaccia" target="_blank" rel="noopener">Voir Ghisonaccia sur la carte</a>
     </div>
-    <div class="place__media reveal">
-      <figure class="place__a"><img data-p="h/a37d6065-dd4d-4072-8074-4ee718994e32" data-sizes="(min-width: 900px) 30vw, 60vw" alt="Coucher de soleil sur les montagnes depuis la villa"></figure>
-      <figure class="place__b"><img data-p="m/fd09d721-9309-4d1a-95c6-2ee7e03a47e6" data-sizes="(min-width: 900px) 34vw, 80vw" alt="Vue sur les montagnes corses depuis la propriété"></figure>
+    <div class="place__media">
+      <figure class="place__a"><img src="photos/a37d6065-dd4d-4072-8074-4ee718994e32-480.jpg"
+             srcset="photos/a37d6065-dd4d-4072-8074-4ee718994e32-480.jpg 480w, photos/a37d6065-dd4d-4072-8074-4ee718994e32-960.jpg 960w, photos/a37d6065-dd4d-4072-8074-4ee718994e32-1440.jpg 1440w"
+             sizes="(min-width: 900px) 30vw, 60vw" loading="lazy" decoding="async" alt="Coucher de soleil sur les montagnes depuis la villa"></figure>
+      <figure class="place__b"><img src="photos/fd09d721-9309-4d1a-95c6-2ee7e03a47e6-480.jpg"
+             srcset="photos/fd09d721-9309-4d1a-95c6-2ee7e03a47e6-480.jpg 480w, photos/fd09d721-9309-4d1a-95c6-2ee7e03a47e6-960.jpg 960w, photos/fd09d721-9309-4d1a-95c6-2ee7e03a47e6-1440.jpg 1440w"
+             sizes="(min-width: 900px) 34vw, 80vw" loading="lazy" decoding="async" alt="Vue sur les montagnes corses depuis la propriété"></figure>
     </div>
   </div>
 </section>
 
 <!-- ============ HOTE ============ -->
 <section class="section" id="hote">
-  <div class="host reveal">
+  <div class="host">
     <div class="host__quote">
       <p class="eyebrow">Votre hôte</p>
       <blockquote>
@@ -309,27 +315,23 @@
 
 <!-- ============ INFOS PRATIQUES ============ -->
 <section class="section" id="infos">
-  <div class="section__head reveal"><h2 class="h-sec">Bon à savoir</h2></div>
+  <div class="section__head"><h2 class="h-sec">Bon à savoir</h2></div>
   <div class="infos">
-    <div class="info reveal"><h3>Arrivée et départ</h3><p>Arrivée entre 16&nbsp;h et 22&nbsp;h. Départ avant 10&nbsp;h.</p></div>
-    <div class="info reveal"><h3>Location</h3><p>Villa louée en entier, à la semaine. Vous avez accès à toute la propriété, à l'exception du garage indépendant.</p></div>
-    <div class="info reveal"><h3>Piscine</h3><p>Chauffée, au sel, disponible à certaines périodes de l'année. Le bassin n'est pas clôturé : les enfants doivent rester sous surveillance.</p></div>
-    <div class="info reveal"><h3>Familles et animaux</h3><p>Chaise haute, table à langer, vaisselle et vélos pour enfants. Les animaux sont acceptés.</p></div>
+    <div class="info"><h3>Arrivée et départ</h3><p>Arrivée entre 16&nbsp;h et 22&nbsp;h. Départ avant 10&nbsp;h.</p></div>
+    <div class="info"><h3>Location</h3><p>Villa louée en entier, à la semaine. Vous avez accès à toute la propriété, à l'exception du garage indépendant.</p></div>
+    <div class="info"><h3>Piscine</h3><p>Chauffée, au sel, disponible à certaines périodes de l'année. Le bassin n'est pas clôturé : les enfants doivent rester sous surveillance.</p></div>
+    <div class="info"><h3>Familles et animaux</h3><p>Chaise haute, table à langer, vaisselle et vélos pour enfants. Les animaux sont acceptés.</p></div>
   </div>
 </section>
 
 <!-- ============ CTA ============ -->
 <section class="section" id="contact">
-  <div class="cta reveal">
-    <div class="hero__sky" aria-hidden="true">
-      <i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i><i class="blob blob--4"></i>
-      <div class="hero__grain"></div>
-    </div>
+  <div class="cta">
     <div class="cta__inner">
-      <h2 class="cta__title">Et si votre prochain été<br>se passait en Corse&nbsp;?</h2>
-      <p class="cta__lead">Les réservations et les disponibilités se gèrent sur Airbnb. Pour toute question, Mélanie vous répond directement.</p>
-      <div class="hero__cta">
-        <a class="btn btn--cream" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Réserver sur Airbnb</a>
+      <h2 class="cta__title">Préparer votre séjour</h2>
+      <p class="cta__lead">Consultez les dates et les tarifs sur Airbnb. Une question sur la villa&nbsp;? Écrivez à Mélanie.</p>
+      <div class="cta__actions">
+        <a class="btn btn--cream" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Voir les disponibilités <span aria-hidden="true">↗</span></a>
         <a class="btn btn--ghost" href="mailto:villacottajolo@gmail.com?subject=Demande%20d%27information%20%E2%80%94%20Villa%20Cottajolo">Écrire à Mélanie</a>
       </div>
       <p class="cta__mail"><a href="mailto:villacottajolo@gmail.com">villacottajolo@gmail.com</a></p>

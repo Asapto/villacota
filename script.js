@@ -2,6 +2,8 @@
 (() => {
   'use strict';
 
+  const isModifiedClick = (event) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
   /* ---------- Photos ----------
      Fichiers locaux dans /photos, nommés <identifiant>-<largeur>.jpg,
      en trois largeurs : 480, 960 et 1440 px.
@@ -10,20 +12,18 @@
   const nearest = (w) => WIDTHS.find((x) => x >= w) || WIDTHS[WIDTHS.length - 1];
   const url = (p, w) => `photos/${p.split('/')[1].replace(/\.jpg$/, '')}-${nearest(w)}.jpg`;
   const srcset = (p) => WIDTHS.map((w) => `${url(p, w)} ${w}w`).join(', ');
+  const GALLERY_SIZES = 'auto, (min-width: 1336px) 415px, (width > 1000px) 31vw, 47vw';
 
-  const hydrate = (img) => {
-    const p = img.dataset.p;
-    if (!p) return;
-    if (!img.hasAttribute('data-eager')) img.loading = 'lazy';
+  const hydrate = (img, p) => {
+    img.loading = 'lazy';
     img.decoding = 'async';
-    img.sizes = img.dataset.sizes || '100vw';
+    img.sizes = GALLERY_SIZES;
     img.srcset = srcset(p);
     img.src = url(p, 960);
     const done = () => img.classList.add('is-loaded');
     if (img.complete && img.naturalWidth) done();
     else img.addEventListener('load', done, { once: true });
   };
-  document.querySelectorAll('img[data-p]').forEach(hydrate);
 
   /* ---------- Galerie ---------- */
   const PHOTOS = [
@@ -82,21 +82,25 @@
       b.setAttribute('aria-label', `Agrandir : ${alt}`);
       b.style.setProperty('--d', `${Math.min(n, 8) * 40}ms`);
       const img = document.createElement('img');
-      img.dataset.p = p;
-      img.dataset.sizes = '(min-width: 1000px) 31vw, (min-width: 620px) 47vw, 94vw';
       img.alt = alt;
       b.appendChild(img);
       b.addEventListener('click', () => openLb(visible.indexOf(i)));
       gallery.appendChild(b);
-      hydrate(img);
+      hydrate(img, p);
     });
   };
   renderGallery();
-  moreBtn.addEventListener('click', () => { expanded = true; renderGallery(); });
+  moreBtn.addEventListener('click', () => {
+    expanded = true;
+    renderGallery();
+    gallery.children[FIRST]?.focus();
+  });
 
-  document.querySelectorAll('.filters .pill').forEach((btn) => {
+  const filters = document.querySelector('.filters');
+  const filterButtons = filters.querySelectorAll('.pill');
+  filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filters .pill').forEach((b) => {
+      filterButtons.forEach((b) => {
         const on = b === btn;
         b.classList.toggle('is-on', on);
         b.setAttribute('aria-pressed', String(on));
@@ -104,6 +108,7 @@
       renderGallery(btn.dataset.filter);
     });
   });
+  filters.hidden = false;
 
   /* ---------- Lightbox ---------- */
   const lb = document.getElementById('lb');
@@ -152,8 +157,9 @@
 
   // Vignettes hors galerie (villa, chambres) : ouvrent la photo en grand
   document.querySelectorAll('[data-open]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
+    a.addEventListener('click', (event) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
       const all = PHOTOS.map((_, i) => i);
       let idx = PHOTOS.findIndex((ph) => ph[0] === a.dataset.open);
       if (idx < 0) {
@@ -169,44 +175,51 @@
   const nav = document.getElementById('nav');
   const toggle = document.getElementById('navToggle');
   const links = document.getElementById('navLinks');
-  const hero = document.querySelector('.hero');
-
-  const onScroll = () => {
-    nav.classList.toggle('is-solid', window.scrollY > (hero.offsetHeight - 120));
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const mobileNav = matchMedia('(max-width: 900px)');
+  const menuOpen = () => nav.classList.contains('is-open');
 
   const setMenu = (open) => {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   };
-  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  toggle.addEventListener('click', () => {
+    const open = !menuOpen();
+    setMenu(open);
+    if (open) links.querySelector('a')?.focus();
+  });
+  nav.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link || !menuOpen() || isModifiedClick(event)) return;
+
+    setMenu(false);
+    const href = link.getAttribute('href');
+    const destination = href?.startsWith('#') && document.getElementById(href.slice(1));
+    if (!destination) return;
+
+    if (!destination.hasAttribute('tabindex')) {
+      destination.setAttribute('tabindex', '-1');
+      destination.addEventListener('blur', () => destination.removeAttribute('tabindex'), { once: true });
+    }
+    destination.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', (event) => {
+    if (menuOpen() && !nav.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menuOpen()) return;
+    setMenu(false);
+    toggle.focus();
+  });
+  mobileNav.addEventListener('change', () => setMenu(false));
+  nav.classList.add('nav--enhanced');
 
   /* ---------- Rail des chambres ---------- */
   const rail = document.getElementById('rail');
   const railStep = () => (rail.querySelector('.room')?.offsetWidth || 300) + 20;
   document.getElementById('railPrev').addEventListener('click', () => rail.scrollBy({ left: -railStep(), behavior: 'smooth' }));
   document.getElementById('railNext').addEventListener('click', () => rail.scrollBy({ left: railStep(), behavior: 'smooth' }));
-
-  /* ---------- Apparition au défilement ---------- */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('has-reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach((el) => {
-      const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-      el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 70}ms`);
-      io.observe(el);
-    });
-  }
+  document.querySelector('.rail__nav').hidden = false;
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
