@@ -1,0 +1,20 @@
+{
+  "name": "villa-cottajolo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node server/build.mjs",
+    "dev": "node server/dev.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

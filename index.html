@@ -8,7 +8,6 @@
 <meta property="og:title" content="Villa Cottajolo — Ghisonaccia, Corse">
 <meta property="og:description" content="Entre mer et montagne : 150 m², 5 chambres, piscine au sel chauffée, pour 10 voyageurs.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://a0.muscache.com/im/pictures/miso/Hosting-823777130609965496/original/04832260-6cec-4d9e-a20d-2178a5f32070.jpeg?im_w=1200">
 <meta name="theme-color" content="#faf8f3">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://fonts.bunny.net/css?family=newsreader:300,400,400i|figtree:400,500,600&display=swap" rel="stylesheet">
@@ -28,7 +27,6 @@
   "checkinTime": "16:00",
   "checkoutTime": "10:00",
   "sameAs": [
-    "https://www.airbnb.fr/rooms/823777130609965496",
     "https://www.facebook.com/villacottajolo/",
     "https://www.instagram.com/villa_cottajolo/"
   ]
@@ -52,7 +50,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav__end">
-      <a class="btn btn--outline btn--sm" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Réserver</a>
+      <a class="btn btn--outline btn--sm" href="#reservation">Réserver</a>
       <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
         <span></span><span></span>
       </button>
@@ -73,7 +71,7 @@
     <h1 class="hero__title">Entre mer<br><span>et montagne</span></h1>
     <p class="hero__lead">Une villa de plain-pied pour réunir famille et amis, entre les plages de la côte orientale et les montagnes corses.</p>
     <div class="hero__cta">
-      <a class="btn btn--cream" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Voir les disponibilités sur Airbnb <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--cream" href="#reservation">Voir les disponibilités</a>
       <a class="btn btn--ghost" href="#villa">Découvrir la villa</a>
     </div>
   </div>
@@ -283,7 +281,6 @@
     </div>
   </div>
   <div class="gallery" id="gallery"></div>
-  <noscript><p class="note">Retrouvez la galerie sur <a href="https://www.airbnb.fr/rooms/823777130609965496">Airbnb</a>.</p></noscript>
   <p class="gallery__more reveal"><button class="btn btn--outline" id="galleryMore" type="button" hidden>Afficher toutes les photos</button><a class="link" href="https://www.instagram.com/villa_cottajolo/" target="_blank" rel="noopener">Plus de photos sur Instagram <span aria-hidden="true">›</span></a></p>
 </section>
 
@@ -327,7 +324,6 @@
     </div>
     <dl class="host__stats">
       <div><dd>100&nbsp;%</dd><dt>de recommandations sur Facebook, sur 20&nbsp;avis</dt></div>
-      <div><dd>&lt; 1&nbsp;h</dd><dt>délai de réponse habituel sur Airbnb</dt></div>
       <div><dd>3&nbsp;000</dd><dt>abonnés suivent la villa sur Facebook</dt></div>
     </dl>
   </div>
@@ -344,6 +340,111 @@
   </div>
 </section>
 
+<!-- ============ RÉSERVATION ============ -->
+<section class="section booking" id="reservation" aria-labelledby="booking-title">
+  <div class="section__head booking__heading">
+    <div>
+      <h2 class="h-sec" id="booking-title">Réserver la villa</h2>
+      <p class="lead">Choisissez une semaine, du samedi au samedi, pour voyager à&nbsp;10 maximum.</p>
+    </div>
+  </div>
+
+  <div class="booking__panel">
+    <div class="booking__feedback">
+      <p class="booking__status" id="booking-availability" role="status">Le module affiche les semaines proposées et leurs tarifs.</p>
+      <button class="btn btn--outline" id="booking-retry" type="button" hidden>Réessayer</button>
+      <a id="booking-help" href="mailto:villacottajolo@gmail.com" hidden>Écrire à Mélanie</a>
+      <noscript><p>Activez JavaScript pour consulter les disponibilités ou <a href="mailto:villacottajolo@gmail.com">écrivez à Mélanie</a>.</p></noscript>
+    </div>
+
+    <div class="booking__result" id="booking-result" hidden>
+      <p class="booking__result-status" id="booking-result-status" role="status" tabindex="-1"></p>
+      <p id="booking-result-details" hidden></p>
+      <p id="booking-transfer-instructions" hidden></p>
+      <p class="booking__error" id="booking-result-error" role="alert"></p>
+      <div class="booking__result-actions">
+        <a class="btn btn--outline" id="booking-confirmation" download hidden>Télécharger la confirmation</a>
+        <button class="btn btn--outline" id="booking-refresh" type="button" hidden>Actualiser le statut</button>
+        <button class="btn btn--outline" id="booking-copy" type="button" hidden>Copier le lien de suivi</button>
+        <button class="btn btn--outline" id="booking-back" type="button">Revenir aux disponibilités</button>
+      </div>
+      <p class="booking__copy-note" id="booking-copy-note" role="status"></p>
+    </div>
+
+    <form class="booking__form" id="booking-form" action="/api/bookings" method="post" hidden>
+      <div class="booking__fields">
+        <label class="booking__field booking__field--wide" for="booking-week">
+          Semaine de séjour
+          <select id="booking-week" name="weekId" required>
+            <option value="">Sélectionner une semaine</option>
+          </select>
+        </label>
+        <label class="booking__field" for="booking-guests">
+          Voyageurs (enfants compris)
+          <select id="booking-guests" name="guests" required>
+            <option value="">Sélectionner</option>
+            <option value="1">1 voyageur</option>
+            <option value="2">2 voyageurs</option>
+            <option value="3">3 voyageurs</option>
+            <option value="4">4 voyageurs</option>
+            <option value="5">5 voyageurs</option>
+            <option value="6">6 voyageurs</option>
+            <option value="7">7 voyageurs</option>
+            <option value="8">8 voyageurs</option>
+            <option value="9">9 voyageurs</option>
+            <option value="10">10 voyageurs</option>
+          </select>
+        </label>
+        <label class="booking__field" for="booking-name">
+          Nom complet
+          <input id="booking-name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
+        </label>
+        <label class="booking__field booking__field--wide" for="booking-email">
+          Adresse e-mail
+          <input id="booking-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <fieldset class="booking__methods booking__field--wide">
+          <legend>Mode de réservation</legend>
+          <label class="booking__method">
+            <input type="radio" name="method" value="card" checked>
+            <span><strong>Carte bancaire</strong><small>Payez l’acompte en ligne pour confirmer le séjour.</small></span>
+          </label>
+          <label class="booking__method">
+            <input type="radio" name="method" value="transfer">
+            <span><strong>Demande par virement</strong><small>Envoyez une demande à Mélanie pour organiser le paiement de l’acompte.</small></span>
+          </label>
+        </fieldset>
+        <div class="booking__policies booking__field--wide">
+          <details class="booking__policy">
+            <summary>Conditions de réservation</summary>
+            <div class="booking__policy-text" id="booking-terms"></div>
+          </details>
+          <details class="booking__policy">
+            <summary>Politique de confidentialité</summary>
+            <div class="booking__policy-text" id="booking-privacy"></div>
+          </details>
+          <label class="booking__acceptance" for="booking-accept-terms">
+            <input id="booking-accept-terms" type="checkbox" required>
+            <span>J’accepte les conditions de réservation et j’ai pris connaissance de la politique de confidentialité.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="booking__summary">
+        <h3>Votre séjour</h3>
+        <p id="booking-week-note">Sélectionnez une semaine pour voir le tarif.</p>
+        <dl class="booking__prices" id="booking-prices" hidden>
+          <div><dt>Total du séjour</dt><dd id="booking-total"></dd></div>
+          <div><dt>Acompte</dt><dd id="booking-deposit"></dd></div>
+          <div><dt>Solde</dt><dd id="booking-balance"></dd></div>
+        </dl>
+        <p class="booking__error" id="booking-error" role="alert"></p>
+        <button class="btn booking__submit" id="booking-submit" type="submit">Continuer vers le paiement</button>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- ============ CTA ============ -->
 <section class="section" id="contact">
   <div class="cta reveal">
@@ -353,9 +454,9 @@
     </div>
     <div class="cta__inner">
       <h2 class="cta__title">Et si votre prochain été<br>se passait en Corse&nbsp;?</h2>
-      <p class="cta__lead">Les réservations et les disponibilités se gèrent sur Airbnb. Pour toute question, Mélanie vous répond directement.</p>
+      <p class="cta__lead">Choisissez votre semaine et réservez directement. Pour toute question, Mélanie vous répond.</p>
       <div class="hero__cta">
-        <a class="btn btn--cream" href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Réserver sur Airbnb</a>
+        <a class="btn btn--cream" href="#reservation">Voir les disponibilités</a>
         <a class="btn btn--ghost" href="mailto:villacottajolo@gmail.com?subject=Demande%20d%27information%20%E2%80%94%20Villa%20Cottajolo">Écrire à Mélanie</a>
       </div>
       <p class="cta__mail"><a href="mailto:villacottajolo@gmail.com">villacottajolo@gmail.com</a></p>
@@ -383,7 +484,7 @@
       <h2>Séjour</h2>
       <a href="#situation">Situation</a>
       <a href="#infos">Bon à savoir</a>
-      <a href="https://www.airbnb.fr/rooms/823777130609965496" target="_blank" rel="noopener">Disponibilités</a>
+      <a href="#reservation">Disponibilités</a>
     </nav>
     <nav aria-label="Nous suivre">
       <h2>Nous suivre</h2>
@@ -407,5 +508,6 @@
 </dialog>
 
 <script src="script.js"></script>
+<script src="booking.js"></script>
 </body>
 </html>

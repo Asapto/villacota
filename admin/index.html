@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestion des réservations — Villa Cottajolo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .admin-page { max-width: 1032px; margin: auto; padding: 28px var(--gutter) 64px; }
+    .admin-header, .admin-section-header, .admin-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .admin-header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 36px; }
+    .admin-title { margin-bottom: 18px; }
+    .admin-status { margin: 0 0 16px; }
+    .admin-status:empty { margin-bottom: 0; }
+    .admin-status[data-error="true"] { color: #962e2b; }
+    .admin-shell { display: grid; gap: 28px; }
+    .admin-panel { display: grid; gap: 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); padding: clamp(16px, 3vw, 28px); }
+    .admin-login { max-width: 460px; }
+    .admin-page h2 { font: 400 clamp(27px, 4vw, 37px)/1.15 var(--serif); letter-spacing: -.025em; }
+    .admin-page h3 { font: 400 24px/1.2 var(--serif); }
+    .admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; align-items: end; }
+    .admin-field { display: grid; gap: 5px; font-size: 14px; min-width: 0; }
+    .admin-field input:not([type="checkbox"]) { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+    .admin-field input[readonly] { color: var(--ink-2); }
+    .admin-check { display: flex; align-items: center; align-self: end; min-height: 44px; width: fit-content; }
+    .admin-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .admin-form { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
+    .admin-form .admin-field input:not([type="checkbox"]) { background: var(--card); }
+    .admin-controls { justify-content: flex-start; }
+    .admin-primary { background: var(--accent); color: #fff; }
+    .admin-primary:hover { background: #244337; }
+    .admin-page button:disabled { opacity: .63; cursor: wait; }
+    .admin-list { display: grid; gap: 10px; }
+    .admin-week, .admin-booking { border: 1px solid var(--line); border-radius: var(--r); padding: 14px; min-width: 0; }
+    .admin-week { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .admin-booking { display: grid; gap: 8px; overflow-wrap: anywhere; }
+    .admin-detail { color: var(--ink-2); font-size: 14px; }
+    .admin-pill { background: #edf2eb; border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; width: fit-content; }
+    .admin-pill[data-state="requested"], .admin-pill[data-state="transfer_pending"] { background: #fbefd7; }
+    .admin-pill[data-state="expired"], .admin-pill[data-state="cancelled"] { background: #f0efeb; }
+    .admin-transfer { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+    .admin-transfer .admin-field { flex: 0 1 270px; }
+    @media (max-width: 460px) {
+      .admin-page { padding-top: 16px; }
+      .admin-header { margin-bottom: 24px; }
+      .admin-form, .admin-week, .admin-booking { padding: 12px; }
+    }
+  </style>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-page">
+    <header class="admin-header">
+      <a class="nav__logo" href="../">Villa Cottajolo</a>
+      <button class="btn btn--outline btn--sm" type="button" id="logout" hidden>Se déconnecter</button>
+    </header>
+
+    <h1 class="h-sec admin-title" id="admin-title" tabindex="-1">Gestion des réservations</h1>
+    <p class="admin-status" id="admin-status" role="status" aria-atomic="true"></p>
+    <noscript><p>Activez JavaScript pour accéder à la gestion des réservations.</p></noscript>
+
+    <form class="admin-panel admin-login" id="login-form" method="post" hidden>
+      <label class="admin-field">Jeton d’accès
+        <input id="access-token" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <div class="admin-controls">
+        <button class="btn admin-primary" type="submit">Se connecter</button>
+      </div>
+    </form>
+
+    <div class="admin-shell" id="workspace" hidden>
+      <section class="admin-panel" aria-labelledby="bookings-title">
+        <div class="admin-section-header">
+          <h2 id="bookings-title">Réservations</h2>
+          <button class="btn btn--outline btn--sm" type="button" id="refresh">Actualiser</button>
+        </div>
+        <ul class="admin-list" id="bookings-list"></ul>
+        <p class="admin-detail" id="bookings-empty" hidden>Aucune réservation.</p>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="weeks-title">
+        <h2 id="weeks-title">Semaines et tarifs</h2>
+        <form class="admin-form" id="week-form" method="post">
+          <h3 id="week-form-title">Ajouter une semaine</h3>
+          <div class="admin-fields">
+            <label class="admin-field">Samedi d’arrivée
+              <input id="week-arrival" type="date" required>
+            </label>
+            <label class="admin-field">Tarif total (€)
+              <input id="week-total" type="number" step="0.01" min="0.01" inputmode="decimal" required>
+            </label>
+            <label class="admin-field">Acompte (€)
+              <input id="week-deposit" type="number" step="0.01" min="0.01" inputmode="decimal" required>
+            </label>
+            <label class="admin-field admin-check">
+              <input id="week-enabled" type="checkbox" checked> Ouverte à la réservation
+            </label>
+          </div>
+          <div class="admin-controls">
+            <button class="btn admin-primary" type="submit">Enregistrer</button>
+            <button class="btn btn--outline" type="button" id="cancel-week-edit" hidden>Annuler la modification</button>
+          </div>
+        </form>
+        <ul class="admin-list" id="weeks-list"></ul>
+        <p class="admin-detail" id="weeks-empty" hidden>Aucune semaine configurée.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
