@@ -355,9 +355,9 @@ img[data-p].is-loaded { opacity: 1; }
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
     box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgba(40, 30, 10, .45);
     opacity: 0; visibility: hidden; transform: translateY(-8px);
-    transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+    transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s .3s;
   }
-  .nav.is-open .nav__links { opacity: 1; visibility: visible; transform: none; }
+  .nav.is-open .nav__links { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .nav__links a { font-family: var(--serif); font-size: 26px; letter-spacing: -.03em; color: var(--ink); padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav__links a:last-child { border-bottom: 0; }
 

@@ -92,7 +92,11 @@
     });
   };
   renderGallery();
-  moreBtn.addEventListener('click', () => { expanded = true; renderGallery(); });
+  moreBtn.addEventListener('click', () => {
+    expanded = true;
+    renderGallery();
+    gallery.children[FIRST]?.focus();
+  });
 
   document.querySelectorAll('.filters .pill').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -182,9 +186,17 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   };
-  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  toggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    setMenu(open);
+    if (open) links.querySelector('a')?.focus();
+  });
   links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+    setMenu(false);
+    toggle.focus();
+  });
 
   /* ---------- Rail des chambres ---------- */
   const rail = document.getElementById('rail');
