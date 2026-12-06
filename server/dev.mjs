@@ -67,7 +67,7 @@ async function localRoute(request) {
       { headers: { 'content-type': mime.html, 'cache-control': 'no-store' } });
   }
   const name = url.pathname === '/' ? 'index.html' : url.pathname === '/admin/' ? 'admin/index.html' : url.pathname.slice(1);
-  if (!/^(?:index\.html|styles\.css|script\.js|booking\.js|admin\/(?:index\.html|admin\.js)|photos\/[\da-f-]+\.jpg)$/u.test(name)) {
+  if (!/^(?:index\.html|styles\.css|script\.js|tour\.(?:css|js)|booking\.js|admin\/(?:index\.html|admin\.js)|photos\/[\da-f-]+\.jpg)$/u.test(name)) {
     return new Response('Page inconnue.', { status: 404 });
   }
   try {
