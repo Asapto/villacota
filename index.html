@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://fonts.bunny.net/css?family=newsreader:300,400,400i|figtree:400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tour.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23191919'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23fef9ed' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -104,7 +105,10 @@
 <section class="section" id="villa">
   <div class="section__head reveal">
     <h2 class="h-sec">La villa, pièce par pièce</h2>
-    <a class="btn btn--outline btn--sm" href="#galerie">Voir la galerie</a>
+    <div class="section__actions">
+      <button class="btn btn--outline btn--sm tour-trigger" id="tour-open" type="button" aria-haspopup="dialog" aria-controls="villa-tour" hidden>Visite virtuelle <span aria-hidden="true">↗</span></button>
+      <a class="btn btn--outline btn--sm" href="#galerie">Voir la galerie</a>
+    </div>
   </div>
 
   <div class="story">
@@ -406,6 +410,52 @@
   <button class="iconbtn lb__next" id="lbNext" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 
+<dialog class="tour" id="villa-tour" aria-labelledby="tour-heading" aria-describedby="tour-lead">
+  <div class="tour__shell">
+    <header class="tour__header">
+      <div>
+        <h2 id="tour-heading">Visite virtuelle</h2>
+        <p id="tour-lead">Choisissez un espace de la villa, puis parcourez ses photos.</p>
+      </div>
+      <button class="iconbtn tour__close" id="tour-close" type="button" aria-label="Fermer la visite" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="tour__body">
+      <figure class="tour__figure">
+        <div class="tour__stage" id="tour-stage">
+          <div class="tour__photo-wrap" id="tour-photo-wrap">
+            <img class="tour__image" id="tour-image" alt="" decoding="async">
+            <div class="tour__hotspots" id="tour-hotspots"></div>
+          </div>
+          <p class="tour__error" id="tour-error" role="status" hidden>Cette photo ne peut pas s’afficher. Vous pouvez passer à la suivante.</p>
+        </div>
+        <figcaption class="tour__caption">
+          <div class="tour__copy">
+            <h3 id="tour-title"></h3>
+            <p id="tour-description"></p>
+          </div>
+          <div class="tour__pager" role="group" aria-label="Parcourir les photos de la visite">
+            <button class="iconbtn" id="tour-previous" type="button" aria-label="Photo précédente de la visite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span class="tour__count" id="tour-count"></span>
+            <button class="iconbtn" id="tour-next" type="button" aria-label="Photo suivante de la visite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+      <nav class="tour__sidebar" aria-label="Espaces de la villa">
+        <div class="tour__groups" id="tour-groups" role="group" aria-label="Choisir un espace"></div>
+        <div class="tour__scenes" id="tour-scenes" role="group" aria-label="Choisir un lieu à visiter"></div>
+      </nav>
+    </div>
+  </div>
+  <p class="tour__sr-only" id="tour-announce" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+
 <script src="script.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>
